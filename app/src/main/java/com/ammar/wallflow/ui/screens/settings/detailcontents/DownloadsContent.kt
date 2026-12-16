@@ -28,10 +28,12 @@ import com.ammar.wallflow.utils.ExifWriteType
 internal fun DownloadsContent(
     modifier: Modifier = Modifier,
     downloadLocation: String = "",
+    autoDownloadFavorites: Boolean = false,
     writeTagsToExif: Boolean = false,
     tagsExifWriteType: ExifWriteType = ExifWriteType.APPEND,
     isExpanded: Boolean = false,
     onDownloadLocationClick: () -> Unit = {},
+    onAutoDownloadFavoritesChange: (checked: Boolean) -> Unit = {},
     onWriteTagsToExifCheckChange: (checked: Boolean) -> Unit = {},
     onTagsWriteTypeClick: () -> Unit = {},
 ) {
@@ -43,6 +45,7 @@ internal fun DownloadsContent(
                 modifier = Modifier.clickable(onClick = onDownloadLocationClick),
                 isExpanded = isExpanded,
                 isFirst = true,
+                isLast = false,
                 headlineContent = { Text(text = stringResource(R.string.download_location)) },
                 supportingContent = { Text(text = downloadLocation) },
             )
@@ -51,7 +54,7 @@ internal fun DownloadsContent(
             SettingsDetailListItem(
                 modifier = Modifier.clickable { onWriteTagsToExifCheckChange(!writeTagsToExif) },
                 isExpanded = isExpanded,
-                isLast = !writeTagsToExif,
+                isLast = false,
                 headlineContent = {
                     Text(text = stringResource(R.string.write_tags_to_exif))
                 },
@@ -78,7 +81,7 @@ internal fun DownloadsContent(
                 SettingsDetailListItem(
                     modifier = Modifier.clickable(onClick = onTagsWriteTypeClick),
                     isExpanded = isExpanded,
-                    isLast = true,
+                    isLast = false,
                     headlineContent = {
                         Text(text = stringResource(R.string.exif_write_type))
                     },
@@ -94,6 +97,28 @@ internal fun DownloadsContent(
                     },
                 )
             }
+        }
+        item {
+            SettingsDetailListItem(
+                modifier = Modifier.clickable {
+                    onAutoDownloadFavoritesChange(!autoDownloadFavorites)
+                },
+                isExpanded = isExpanded,
+                isLast = true,
+                headlineContent = {
+                    Text(text = stringResource(R.string.auto_download_favorites))
+                },
+                supportingContent = {
+                    Text(text = stringResource(R.string.auto_download_favorites_desc))
+                },
+                trailingContent = {
+                    Switch(
+                        modifier = Modifier.height(24.dp),
+                        checked = autoDownloadFavorites,
+                        onCheckedChange = onAutoDownloadFavoritesChange,
+                    )
+                },
+            )
         }
     }
 }

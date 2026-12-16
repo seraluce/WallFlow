@@ -102,6 +102,10 @@ class AppPreferencesRepository @Inject constructor(
         dataStore.edit { it.updateWriteTagsToExif(writeTagsToExif) }
     }
 
+    suspend fun updateAutoDownloadFavorites(enabled: Boolean) = withContext(ioDispatcher) {
+        dataStore.edit { it.updateAutoDownloadFavorites(enabled) }
+    }
+
     suspend fun updateTagsWriteType(tagsExifWriteType: ExifWriteType) = withContext(ioDispatcher) {
         dataStore.edit { it.updateTagsWriteType(tagsExifWriteType) }
     }
@@ -158,6 +162,10 @@ class AppPreferencesRepository @Inject constructor(
 
     private fun MutablePreferences.updateWriteTagsToExif(writeTagsToExif: Boolean) {
         set(PreferencesKeys.WRITE_TAGS_TO_EXIF, writeTagsToExif)
+    }
+
+    private fun MutablePreferences.updateAutoDownloadFavorites(enabled: Boolean) {
+        set(PreferencesKeys.AUTO_DOWNLOAD_FAVORITES, enabled)
     }
 
     private fun MutablePreferences.updateTagsWriteType(exifWriteType: ExifWriteType) {
@@ -357,6 +365,7 @@ class AppPreferencesRepository @Inject constructor(
             writeTagsToExif = preferences[PreferencesKeys.WRITE_TAGS_TO_EXIF] ?: false,
             tagsExifWriteType = getTagsWriteType(preferences),
             downloadLocation = preferences[PreferencesKeys.DOWNLOAD_LOCATION]?.toUriOrNull(),
+            autoDownloadFavorites = preferences[PreferencesKeys.AUTO_DOWNLOAD_FAVORITES] ?: false,
             objectDetectionPreferences = getObjectDetectionPreferences(preferences),
             autoWallpaperPreferences = getAutoWallpaperPreferences(preferences),
             lookAndFeelPreferences = getLookAndFeelPreferences(preferences),
@@ -719,6 +728,7 @@ class AppPreferencesRepository @Inject constructor(
                 updateBlurSketchy(appPreferences.blurSketchy)
                 updateBlurNsfw(appPreferences.blurNsfw)
                 updateWriteTagsToExif(appPreferences.writeTagsToExif)
+                updateAutoDownloadFavorites(appPreferences.autoDownloadFavorites)
                 updateTagsWriteType(appPreferences.tagsExifWriteType)
                 updateObjectDetectionPrefs(appPreferences.objectDetectionPreferences)
                 updateAutoWallpaperPrefs(appPreferences.autoWallpaperPreferences)

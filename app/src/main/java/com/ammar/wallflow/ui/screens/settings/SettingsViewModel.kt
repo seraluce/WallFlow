@@ -163,6 +163,10 @@ class SettingsViewModel @Inject constructor(
         appPreferencesRepository.updateWriteTagsToExif(enabled)
     }
 
+    fun updateAutoDownloadFavorites(enabled: Boolean) = viewModelScope.launch {
+        appPreferencesRepository.updateAutoDownloadFavorites(enabled)
+    }
+
     fun updateTagsWriteType(writeType: ExifWriteType) = viewModelScope.launch {
         appPreferencesRepository.updateTagsWriteType(writeType)
     }

@@ -42,6 +42,7 @@ import com.ammar.wallflow.model.search.WallhavenSorting
 import com.ammar.wallflow.model.search.WallhavenTopRange
 import com.ammar.wallflow.model.wallhaven.WallhavenTag
 import com.ammar.wallflow.navArgs
+import com.ammar.wallflow.utils.FavoriteManager
 import com.github.materiiapps.partial.Partialize
 import com.github.materiiapps.partial.getOrElse
 import com.github.materiiapps.partial.partial
@@ -78,6 +79,7 @@ class HomeViewModel @Inject constructor(
     private val appPreferencesRepository: AppPreferencesRepository,
     private val savedSearchRepository: SavedSearchRepository,
     private val favoritesRepository: FavoritesRepository,
+    private val favoriteManager: FavoriteManager,
     viewedRepository: ViewedRepository,
     lightDarkRepository: LightDarkRepository,
     savedStateHandle: SavedStateHandle,
@@ -263,10 +265,7 @@ class HomeViewModel @Inject constructor(
     }
 
     fun toggleFavorite(wallpaper: Wallpaper) = viewModelScope.launch {
-        favoritesRepository.toggleFavorite(
-            sourceId = wallpaper.id,
-            source = wallpaper.source,
-        )
+        favoriteManager.toggleFavorite(wallpaper)
     }
 
     fun showManageSourcesDialog(show: Boolean) = localUiState.update {

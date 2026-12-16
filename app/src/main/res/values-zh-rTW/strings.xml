@@ -39,6 +39,8 @@
     <string name="downloads_channel_name">下載</string>
     <string name="downloads_channel_description">用於顯示下載通知的頻道</string>
     <string name="downloading">正在下載</string>
+    <string name="auto_download_favorites">自動下載最愛桌布</string>
+    <string name="auto_download_favorites_desc">將桌布加入最愛時自動下載</string>
     <string name="wallpaper">桌布</string>
     <string name="cancel">取消</string>
     <string name="downloaded">已下載</string>
