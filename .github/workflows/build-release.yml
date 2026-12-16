@@ -72,7 +72,7 @@ jobs:
           cd ${GITHUB_WORKSPACE}/app/build/outputs/apk/plus/release
           mmv '*-release-unsigned-signed.apk' '#1-${{ github.ref_name }}.apk'
 
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
           name: signed_apks_${{ github.ref_name }}
           path: app/build/outputs/apk/*/release/*-${{ github.ref_name }}.apk
