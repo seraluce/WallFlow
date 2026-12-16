@@ -20,6 +20,7 @@ import com.ammar.wallflow.model.wallhaven.WallhavenWallpaper
 import com.ammar.wallflow.utils.DownloadManager
 import com.ammar.wallflow.utils.DownloadStatus
 import com.ammar.wallflow.utils.ExifWriteType
+import com.ammar.wallflow.utils.FavoriteManager
 import com.ammar.wallflow.utils.combine
 import com.github.materiiapps.partial.Partialize
 import com.github.materiiapps.partial.getOrElse
@@ -49,6 +50,7 @@ class WallpaperViewerViewModel @Inject constructor(
     private val localWallpapersRepository: LocalWallpapersRepository,
     private val downloadManager: DownloadManager,
     private val favoritesRepository: FavoritesRepository,
+    private val favoriteManager: FavoriteManager,
     appPreferencesRepository: AppPreferencesRepository,
     private val viewedRepository: ViewedRepository,
     private val lightDarkRepository: LightDarkRepository,
@@ -248,10 +250,7 @@ class WallpaperViewerViewModel @Inject constructor(
 
     fun toggleFavorite() = viewModelScope.launch {
         val wallpaper = uiState.value.wallpaper ?: return@launch
-        favoritesRepository.toggleFavorite(
-            sourceId = wallpaper.id,
-            source = wallpaper.source,
-        )
+        favoriteManager.toggleFavorite(wallpaper)
     }
 
     fun updateLightDarkTypeFlags(flags: Int) = viewModelScope.launch {

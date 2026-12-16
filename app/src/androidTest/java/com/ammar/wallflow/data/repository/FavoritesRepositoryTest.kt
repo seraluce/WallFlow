@@ -20,9 +20,11 @@ import com.ammar.wallflow.model.WallpaperTarget
 import com.ammar.wallflow.workers.AutoWallpaperWorker.Companion.SourceChoice
 import com.ammar.wallflow.workers.FakeLocalWallpapersRepository
 import kotlin.random.Random
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Clock
@@ -75,6 +77,15 @@ class FavoritesRepositoryTest {
     fun tearDown() {
         db.clearAllTables()
         db.close()
+    }
+
+    @Test
+    fun toggleFavoriteReportsWhetherFavoriteWasAdded() = runTest(testDispatcher) {
+        val sourceId = "wallhaven-test-id"
+        val source = Source.WALLHAVEN
+
+        assertTrue(favoriteRepository.toggleFavorite(sourceId, source))
+        assertFalse(favoriteRepository.toggleFavorite(sourceId, source))
     }
 
     @Test

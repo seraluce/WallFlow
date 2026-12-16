@@ -19,6 +19,7 @@ import com.ammar.wallflow.extensions.getTempFileIfExists
 import com.ammar.wallflow.extensions.trimAll
 import com.ammar.wallflow.extensions.workManager
 import com.ammar.wallflow.model.DownloadableWallpaper
+import com.ammar.wallflow.model.Wallpaper
 import com.ammar.wallflow.workers.DownloadWorker
 import com.ammar.wallflow.workers.DownloadWorker.Companion.NotificationType
 import com.ammar.wallflow.workers.DownloadWorker.Companion.OUTPUT_KEY_ERROR
@@ -26,6 +27,7 @@ import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 
@@ -33,6 +35,20 @@ import kotlinx.coroutines.flow.map
 class DownloadManager @Inject constructor(
     val appPreferencesRepository: AppPreferencesRepository,
 ) {
+    suspend fun requestFavoriteDownload(
+        context: Context,
+        wallpaper: Wallpaper,
+    ) {
+        if (wallpaper !is DownloadableWallpaper) return
+        val appPreferences = appPreferencesRepository.appPreferencesFlow.first()
+        if (!appPreferences.autoDownloadFavorites) return
+        requestDownload(
+            context = context,
+            wallpaper = wallpaper,
+            notificationType = NotificationType.SILENT,
+        )
+    }
+
     suspend fun requestDownload(
         context: Context,
         wallpaper: DownloadableWallpaper,

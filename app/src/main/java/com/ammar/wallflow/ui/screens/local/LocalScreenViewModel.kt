@@ -27,6 +27,7 @@ import com.ammar.wallflow.model.LightDark
 import com.ammar.wallflow.model.Viewed
 import com.ammar.wallflow.model.Wallpaper
 import com.ammar.wallflow.model.local.LocalDirectory
+import com.ammar.wallflow.utils.FavoriteManager
 import com.ammar.wallflow.utils.getLocalDirs
 import com.github.materiiapps.partial.Partialize
 import com.github.materiiapps.partial.partial
@@ -50,6 +51,7 @@ class LocalScreenViewModel @Inject constructor(
     private val application: Application,
     private val localWallpapersRepository: LocalWallpapersRepository,
     private val favoritesRepository: FavoritesRepository,
+    private val favoriteManager: FavoriteManager,
     private val appPreferencesRepository: AppPreferencesRepository,
     viewedRepository: ViewedRepository,
     lightDarkRepository: LightDarkRepository,
@@ -108,10 +110,7 @@ class LocalScreenViewModel @Inject constructor(
     }
 
     fun toggleFavorite(wallpaper: Wallpaper) = viewModelScope.launch {
-        favoritesRepository.toggleFavorite(
-            sourceId = wallpaper.id,
-            source = wallpaper.source,
-        )
+        favoriteManager.toggleFavorite(wallpaper)
     }
 
     fun updateSort(sort: LocalSort) = viewModelScope.launch {

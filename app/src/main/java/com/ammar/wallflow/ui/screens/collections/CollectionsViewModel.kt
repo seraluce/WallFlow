@@ -24,6 +24,7 @@ import com.ammar.wallflow.model.Viewed
 import com.ammar.wallflow.model.Wallpaper
 import com.ammar.wallflow.model.search.RedditSearch
 import com.ammar.wallflow.model.search.WallhavenSearch
+import com.ammar.wallflow.utils.FavoriteManager
 import com.ammar.wallflow.utils.combine
 import com.github.materiiapps.partial.Partialize
 import com.github.materiiapps.partial.partial
@@ -44,6 +45,7 @@ import kotlinx.coroutines.launch
 class CollectionsViewModel @Inject constructor(
     application: Application,
     private val favoritesRepository: FavoritesRepository,
+    private val favoriteManager: FavoriteManager,
     private val lightDarkRepository: LightDarkRepository,
     appPreferencesRepository: AppPreferencesRepository,
     viewedRepository: ViewedRepository,
@@ -105,10 +107,7 @@ class CollectionsViewModel @Inject constructor(
     }
 
     fun toggleFavorite(wallpaper: Wallpaper) = viewModelScope.launch {
-        favoritesRepository.toggleFavorite(
-            sourceId = wallpaper.id,
-            source = wallpaper.source,
-        )
+        favoriteManager.toggleFavorite(wallpaper)
     }
 
     fun changeCategory(category: CollectionCategory) = selectedCategoryFlow.update { category }

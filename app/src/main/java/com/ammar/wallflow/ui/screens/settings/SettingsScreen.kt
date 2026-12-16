@@ -748,9 +748,11 @@ private fun DownloadsSettingsScreen(
     DownloadsContent(
         isExpanded = isExpanded,
         downloadLocation = downloadLocationString,
+        autoDownloadFavorites = appPreferences.autoDownloadFavorites,
         writeTagsToExif = appPreferences.writeTagsToExif,
         tagsExifWriteType = appPreferences.tagsExifWriteType,
         onDownloadLocationClick = { viewModel.showChangeDownloadLocationDialog(true) },
+        onAutoDownloadFavoritesChange = viewModel::updateAutoDownloadFavorites,
         onWriteTagsToExifCheckChange = viewModel::updateWriteTagsToExif,
         onTagsWriteTypeClick = { viewModel.showTagsWriteTypeDialog(true) },
     )

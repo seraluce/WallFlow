@@ -75,7 +75,7 @@ class FavoritesRepository @Inject constructor(
     suspend fun toggleFavorite(
         sourceId: String,
         source: Source,
-    ) = withContext(ioDispatcher) {
+    ): Boolean = withContext(ioDispatcher) {
         val exists = favoriteDao.exists(
             sourceId = sourceId,
             source = source,
@@ -86,7 +86,7 @@ class FavoritesRepository @Inject constructor(
                 sourceId = sourceId,
                 source = source,
             )
-            return@withContext
+            return@withContext false
         }
         favoriteDao.upsert(
             FavoriteEntity(
@@ -96,6 +96,7 @@ class FavoritesRepository @Inject constructor(
                 favoritedOn = Clock.System.now(),
             ),
         )
+        true
     }
 
     suspend fun addFavorite(

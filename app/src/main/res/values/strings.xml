@@ -38,6 +38,8 @@
     <string name="downloads_channel_name">Downloads</string>
     <string name="downloads_channel_description">Channel for showing download notifications</string>
     <string name="downloading">Downloading</string>
+    <string name="auto_download_favorites">Automatically download favorites</string>
+    <string name="auto_download_favorites_desc">Download wallpapers when adding them to favorites</string>
     <string name="wallpaper">Wallpaper</string>
     <string name="cancel">Cancel</string>
     <string name="downloaded">Downloaded</string>
